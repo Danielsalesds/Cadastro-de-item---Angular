@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="box-form">
+        <form #form = "ngForm" (ngSubmit)="calcularResultado()">
+            <h2>Calculadora</h2>
+            <label class="radio-inline"><input type="radio" name="operacao" value="+" [(ngModel)]="operacao">+ </label>
+            <label class="radio-inline"><input type="radio" name="operacao" value="-" [(ngModel)]="operacao">-</label>
+            <label class="radio-inline"><input type="radio" name="operacao" value="/" [(ngModel)]="operacao">/ </label>
+            <label class="radio-inline"><input type="radio" name="operacao" value="*" [(ngModel)]="operacao">*</label>
+            
+            <label for="numero1text">Numero 1</label>
+            <input type="number" name="numero1" id="numero1" [(ngModel)]="numero1">
+
+            <label for="numero2">Numero 2</label>
+            <input type="number" name="numero2" id="numero2" [(ngModel)]="numero2">
+
+            <button type="submit" >somar</button>
+
+            
+            @if (!operacao) {
+                <div class="aviso">
+                    <p>{{ aviso }}</p>
+                </div>
+            }
+            @if (resultado !== null) {
+                <div class="result-display">
+                    <p>Resultado: <span id="result">{{resultado}}</span></p>
+                </div>
+            }
+
+        </form>
+    </div>
+
+</div>
