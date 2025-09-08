@@ -3,7 +3,8 @@
 
     <form #form = "ngForm" class="add-item-form" (ngSubmit)="adicionarItem()">
         <input type="text" id="item" name="item" [(ngModel)]="item" placeholder="Digite o nume do item">
-        <button >Adicionar</button>
+        <button type="submit" >Adicionar</button>
+        <button type="button" (click)="limparLista()">Limpar Lista</button>
     </form>
 
     <table>
@@ -15,16 +16,18 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>1</td>
-                <td>Arros</td>
-                <td><input type="checkbox"></td>
+            @for (elemento of lista; track elemento.id) {
+                <tr>
+                <td>{{elemento.id}}</td>
+                <td><span [ngClass]="{'tem-riscado':elemento.comprado}">{{elemento.nome}}</span></td>
+                <td><input type="checkbox" (click)="riscarItem(elemento)" [checked]="elemento.comprado"></td>
             </tr>
-            <tr>
-                <td>1</td>
-                <td>Arros</td>
-                <td><input type="checkbox"></td>
-            </tr>
+            }@empty {
+                <tr colspan="3">
+                    Nenhum item adicionado!
+                </tr>
+            }
+            
         </tbody>
     </table>
 </div>
